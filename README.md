@@ -1,15 +1,32 @@
-# Microservice Resilience Toolkit
+# microservice-resilience-toolkit
 
 [English](README.md) · [Українська](README.uk.md)
 
-[![CI](https://github.com/txltedxgod/microservice-resilience-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/microservice-resilience-toolkit/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+Thread-safe resilience primitives in **Python** (`CircuitBreaker` with sliding window, `RetryPolicy` with full jitter, `Bulkhead`, `TokenBucketRateLimiter`) with a **FastAPI** demo sidecar (`resilience/api.py`).
 
-Thread-safe resilience patterns for distributed Python 3.11+ microservices: sliding-window `CircuitBreaker` with bounded `HALF_OPEN` admission control, AWS Full Jitter `RetryPolicy`, concurrency `Bulkhead`, and monotonic `TokenBucketRateLimiter`.
+---
 
-## Testing
+## Quick Start
+
 ```bash
+pip install -r requirements.txt
+uvicorn resilience.api:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
